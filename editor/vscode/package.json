@@ -1,0 +1,64 @@
+{
+  "name": "browski",
+  "displayName": "Browski",
+  "description": "Persistent local memory for AI-assisted development. Auto-registers your workspace with the Browski daemon so VS Code, Cursor, and other IDEs share the same context.",
+  "version": "0.1.0",
+  "publisher": "browski",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AbhishekChauhan1112/browski.git",
+    "directory": "editor/vscode"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["ai", "memory", "context", "cursor", "claude", "copilot"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "browski.openContext",      "title": "Browski: Show Context for Workspace" },
+      { "command": "browski.copyContext",      "title": "Browski: Copy Context to Clipboard" },
+      { "command": "browski.saveDecision",     "title": "Browski: Save Decision" },
+      { "command": "browski.markFailedAttempt","title": "Browski: Mark Failed Attempt" },
+      { "command": "browski.markHypothesis",   "title": "Browski: Note Hypothesis" },
+      { "command": "browski.endSession",       "title": "Browski: End Session for Workspace" },
+      { "command": "browski.reconnect",        "title": "Browski: Reconnect to Daemon" }
+    ],
+    "configuration": {
+      "title": "Browski",
+      "properties": {
+        "browski.daemonAddress": {
+          "type": "string",
+          "default": "http://127.0.0.1:7878",
+          "description": "Base URL of the Browski daemon."
+        },
+        "browski.ide": {
+          "type": "string",
+          "default": "",
+          "description": "Override the IDE name reported to the daemon. Empty = auto-detect (vscode / cursor / windsurf based on the application name)."
+        },
+        "browski.autoEndSessionOnClose": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send POST /session/end automatically when the workspace is closed."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch":   "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node":   "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce":  "^2.24.0",
+    "typescript":    "^5.4.0"
+  }
+}
